@@ -1,0 +1,59 @@
+{
+  "chainId": 1952,
+  "checkedAt": "2026-12-02T07:53:00+07:00",
+  "contract": "0x47800f60e6b135813Ff3fa68fe3cD3AF50C6264f",
+  "deployCommandReady": "cd ~/workspace/hackathons/xlayer-tapeout/contracts && export no_proxy=localhost,127.0.0.1 && export DEPLOYER_PK=$(python3 -c \"import json; print(json.load(open('/home/hatch/workspace/testnet/agent-wallet.json'))['privateKey'])\") && ~/.foundry/bin/forge script script/Deploy.s.sol --rpc-url https://testrpc.xlayer.tech --broadcast --private-key $DEPLOYER_PK; unset DEPLOYER_PK",
+  "deployEstimate": {
+    "estimatedCostOKB": "~0.0193",
+    "gasPriceWeiAssumed": 20000001,
+    "gasUsed": 963749,
+    "note": "Dry-run simulation (forge script, no broadcast, no key). 0.2 OKB from the faucet covers ~10 deploys at 20 gwei."
+  },
+  "deployer": "0x83291a838d361a2cB73869EB26ED9Fa140F0256D",
+  "deployerBalanceOKB_mainnet": "0",
+  "deployerBalanceOKB_testnet": "0.199985173079258654",
+  "faucet": {
+    "amountPerDayOKB": 0.2,
+    "claimableViaApi": false,
+    "docs": "https://web3.okx.com/onchainos/dev-docs/xlayer/developer/bridge/get-testnet-okb-from-faucet",
+    "reason": "Claim requires solving a GeeTest captcha in the browser. The faucet app calls POST /priapi/v1/ob/faucet/token/applyWithVerificationCode with captchaOutput, passToken, lotNumber, genTime, scene, devId \u2014 all produced by the GeeTest widget (geetest.v2.sense.js). No public no-captcha endpoint exists. Docs confirm the flow: open faucet page, click Get, input wallet address (or connect wallet plugin), click 'Get 0.2 OKB'.",
+    "stepsForBrowserTask": [
+      "Open https://www.okx.com/xlayer/faucet in the device browser",
+      "Click 'Get' for 'Get OKB from X Layer testnet'",
+      "Input wallet address 0x83291a838d361a2cB73869EB26ED9Fa140F0256D (or connect wallet plugin if it auto-fills)",
+      "Solve the GeeTest captcha when prompted",
+      "Click 'Get 0.2 OKB' and confirm the claim succeeded",
+      "Verify balance: cast balance 0x83291a838d361a2cB73869EB26ED9Fa140F0256D --rpc-url https://testrpc.xlayer.tech"
+    ],
+    "url": "https://www.okx.com/xlayer/faucet"
+  },
+  "forgeTest": {
+    "ranAt": "2026-12-02T07:53:00+07:00",
+    "result": "6 passed, 0 failed, 0 skipped (AgentProofReceiptsTest)"
+  },
+  "network": "X Layer Testnet",
+  "note": "DEPLOYER_PK is read from ~/workspace/testnet/agent-wallet.json (mode 600) via python3 without echoing the key. NEVER print the key. NEVER deploy to mainnet.",
+  "rpc": {
+    "mainnet": {
+      "blockNumber": 77403787,
+      "chainId": 196,
+      "gasPriceWei": 20000001
+    },
+    "testnet": {
+      "blockNumber": 47713980,
+      "chainId": 1952,
+      "gasPriceWei": 20000001
+    }
+  },
+  "rpcUrl": "https://testrpc.xlayer.tech",
+  "status": "deployed",
+  "txHash": "0x476fb0d99e88213487d05a57a6c658cefde0a70465d1cbe602d0b2445e7d456e",
+  "deployedAt": "2026-12-02T08:20:00+07:00",
+  "blockNumber": 47715631,
+  "deployment": {
+    "gasUsed": 741346,
+    "effectiveGasPriceWei": 20000001,
+    "costOKB": "0.000014826920741346",
+    "estimatedGas": 963749
+  }
+}
