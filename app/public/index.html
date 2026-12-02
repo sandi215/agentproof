@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AgentProof — Verifiable Work Receipts for AI Agents</title>
+<style>
+  :root { --ink: #111; --muted: #555; --line: #ddd; --ok: #0a7a2f; --bad: #c00; --warn: #8a6d00; --accent: #0b5fff; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 480px; margin: 0 auto; padding: 1rem; line-height: 1.5; color: var(--ink); }
+  h1 { font-size: 1.4rem; margin: .25rem 0; }
+  h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+  section { border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin: 1rem 0; }
+  input, select, button { font-size: 1rem; padding: .6rem; margin: .3rem 0; width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  button { cursor: pointer; background: var(--accent); color: #fff; border: none; font-weight: 600; }
+  button.secondary { background: #eee; color: var(--ink); }
+  .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  code { background: #f4f4f4; padding: 0 .25rem; word-break: break-all; font-size: .85em; }
+  a { color: var(--accent); word-break: break-all; }
+  .banner { background: #fff8e1; border: 1px solid #ffe082; border-radius: 10px; padding: .75rem 1rem; font-size: .95rem; }
+  .verdict { font-size: 2rem; font-weight: 800; text-align: center; margin: .5rem 0; }
+  .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+  ul { padding-left: 1.2rem; } li { margin: .4rem 0; overflow-wrap: anywhere; }
+  .hint { color: var(--muted); font-size: .9rem; }
+  pre#selftest { background: #111; color: #0f0; padding: .75rem; border-radius: 8px; white-space: pre-wrap; font-size: .8rem; }
+  label { font-weight: 600; font-size: .95rem; display: block; margin-top: .5rem; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "viem": "../src/viem-browser.js",
+    "@taperelay/client": "../node_modules/@taperelay/client/src/taperelay.mjs",
+    "@noble/": "../node_modules/@noble/",
+    "@noble/hashes/sha3": "../node_modules/@noble/hashes/sha3.js",
+    "@noble/hashes/sha256": "../node_modules/@noble/hashes/sha2.js",
+    "@noble/hashes/sha2": "../node_modules/@noble/hashes/sha2.js",
+    "@noble/hashes/ripemd160": "../node_modules/@noble/hashes/legacy.js",
+    "@noble/hashes/hmac": "../node_modules/@noble/hashes/hmac.js",
+    "@noble/hashes/blake3": "../node_modules/@noble/hashes/blake3.js",
+    "@noble/hashes/pbkdf2": "../node_modules/@noble/hashes/pbkdf2.js",
+    "@noble/hashes/scrypt": "../node_modules/@noble/hashes/scrypt.js",
+    "@noble/hashes/legacy": "../node_modules/@noble/hashes/legacy.js",
+    "@noble/hashes/utils": "../node_modules/@noble/hashes/utils.js",
+    "@noble/curves/abstract/modular": "../node_modules/@noble/curves/abstract/modular.js",
+    "@scure/base": "../node_modules/@scure/base/lib/esm/index.js",
+    "@adraffy/ens-normalize": "../node_modules/@adraffy/ens-normalize/dist/index.mjs",
+    "@noble/ciphers/aes": "../node_modules/@noble/ciphers/aes.js",
+    "@noble/curves/abstract/utils": "../node_modules/@noble/curves/utils.js",
+    "@noble/curves/bls12-381": "../node_modules/@noble/curves/bls12-381.js",
+    "@noble/curves/ed25519": "../node_modules/@noble/curves/ed25519.js",
+    "@noble/curves/p256": "../node_modules/@noble/curves/nist.js",
+    "@noble/curves/secp256k1": "../node_modules/@noble/curves/secp256k1.js",
+    "@scure/bip32": "../node_modules/@scure/bip32/lib/esm/index.js",
+    "@scure/bip39": "../node_modules/@scure/bip39/esm/index.js",
+    "@scure/bip39/wordlists/": "../node_modules/@scure/bip39/esm/wordlists/",
+    "abitype": "../node_modules/abitype/dist/esm/exports/index.js",
+    "ox/AbiConstructor": "../node_modules/ox/_esm/core/AbiConstructor.js",
+    "ox/AbiEvent": "../node_modules/ox/_esm/core/AbiEvent.js",
+    "ox/AbiFunction": "../node_modules/ox/_esm/core/AbiFunction.js",
+    "ox/Base64": "../node_modules/ox/_esm/core/Base64.js",
+    "ox/BlockOverrides": "../node_modules/ox/_esm/core/BlockOverrides.js",
+    "ox/Ens": "../node_modules/ox/_esm/core/Ens.js",
+    "ox/Hex": "../node_modules/ox/_esm/core/Hex.js",
+    "ox/Signature": "../node_modules/ox/_esm/core/Signature.js",
+    "ox/erc6492": "../node_modules/ox/_esm/erc6492/index.js",
+    "ox/erc8010": "../node_modules/ox/_esm/erc8010/index.js"
+  }
+}
+</script>
+</head>
+<body>
+<h1>AgentProof</h1>
+<p>Verifiable work receipts for AI agents — deliverable on
+<a href="https://web3.okx.com/xlayer/build-x-series">TapeRelay (X Layer)</a>,
+receipt on the <code>AgentProofReceipts</code> contract. One altered byte breaks
+verification. Built for the X Layer TapeOut Accelerate hackathon.</p>
+
+<p class="banner" id="modeBanner">Loading…</p>
+
+<label for="network">Network</label>
+<select id="network">
+  <option value="testnet" selected>X Layer Testnet (1952)</option>
+  <option value="mainnet">X Layer Mainnet (196)</option>
+</select>
+
+<section id="issue">
+  <h2>1. Issue a receipt</h2>
+  <label for="file">Deliverable file</label>
+  <input id="file" type="file">
+  <label for="circuit">Agent circuit ID</label>
+  <input id="circuit" type="text" placeholder="e.g. 1.2.0" autocomplete="off">
+  <label for="clientAddr">Client address (optional)</label>
+  <input id="clientAddr" type="text" placeholder="0x… (empty = none)" autocomplete="off">
+  <label for="job">Job ID</label>
+  <input id="job" type="text" placeholder="e.g. audit-2026-12-01" autocomplete="off">
+  <label for="devKey">TapeRelay developer key — optional, for live upload</label>
+  <input id="devKey" type="password" placeholder="trk1_… (empty = local demo upload)" autocomplete="off">
+  <p class="hint">Without a key, the file is uploaded to an in-memory fake relay
+  (<b>local demo — no live TapeRelay</b>). The root hash is identical to a live
+  upload of the same file. A live upload needs a circuit identity (0.0813 OKB
+  on mainnet, one-time) plus a wallet-signed key — not done here. The key is
+  never stored.</p>
+  <button id="issueBtn" type="button">Upload + issue receipt</button>
+  <p id="issueOut"></p>
+</section>
+
+<section id="verify">
+  <h2>2. Verify a receipt</h2>
+  <label for="receiptId">Receipt ID</label>
+  <input id="receiptId" type="text" placeholder="e.g. 0 — or demo-0 for a local demo receipt" autocomplete="off">
+  <p class="hint">Fetches the receipt, downloads the file from TapeRelay,
+  re-hashes it and compares it with the on-chain root hash.</p>
+  <button id="verifyBtn" type="button">Verify</button>
+  <p id="verifyOut"></p>
+  <label for="verifyFile">Or verify with your own copy of the file</label>
+  <input id="verifyFile" type="file">
+  <p class="hint">If the TapeRelay copy is gone (test storage expires), pick the
+  original file — the app hashes it and compares it with the on-chain
+  receipt. Same check, no download needed.</p>
+  <button id="verifyFileBtn" type="button" class="secondary">Verify with this file</button>
+  <p id="verifyFileOut"></p>
+</section>
+
+<section id="browse">
+  <h2>3. Recent receipts</h2>
+  <button id="refreshBrowse" type="button" class="secondary">Refresh list</button>
+  <ul id="receiptList"><li>Loading…</li></ul>
+  <p id="browseOut"></p>
+</section>
+
+<pre id="selftest" hidden></pre>
+
+<script type="module" src="../src/app.js"></script>
+</body>
+</html>
