@@ -1,0 +1,15 @@
+{
+  "network": "X Layer Testnet",
+  "chainId": 1952,
+  "contract": "0x47800f60e6b135813Ff3fa68fe3cD3AF50C6264f",
+  "receiptId": "2",
+  "issueTxHash": "0x6142a4c2821c8dedf167e7b4fafe50093f24f29a6fffac193efd6eae288b7083",
+  "issueBlock": "47715772",
+  "rootHash": "0xfa8a27781065bc8788fd47fd2b9d12e20feabebcb7b975c7e9826da639304380",
+  "jobId": "testnet-demo-001",
+  "agentCircuitId": "1.2.0",
+  "shareLink": "https://relay1.taperelay.com:4246/v1/objects/418ec4754d3cd3d0a9cc7f975c44417166c735cca28f2dc5c88b1b36b4ba928a",
+  "explorerTx": "https://www.okx.com/web3/explorer/xlayer-test/tx/0x6142a4c2821c8dedf167e7b4fafe50093f24f29a6fffac193efd6eae288b7083",
+  "explorerContract": "https://www.okx.com/web3/explorer/xlayer-test/address/0x47800f60e6b135813Ff3fa68fe3cD3AF50C6264f",
+  "checkedAt": "2026-12-02T01:23:30.212Z"
+}
